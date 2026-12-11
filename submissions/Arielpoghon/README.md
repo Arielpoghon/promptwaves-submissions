@@ -24,6 +24,18 @@ Five agents run a structured pipeline over a screened evidence feed: a fundament
 
 Python 3.12, FastAPI, Pydantic; z-ai-web-dev-sdk for the multi-agent LLM runtime and TTS voice; vanilla-JS single-file dark UI (WCAG 2.1 AA); disk-backed analysis cache; Render for deployment; 16-case test suite covering the injection shield, citation gate and portfolio caps.
 
+### Screenshots
+
+![SignalDesk hero — the research desk: 12 company cards, KPIs, live verdicts](assets/01-hero.png)
+
+![Judge mode: a prompt-injection attempt is quarantined before any model sees it](assets/04-judge-mode-injection-blocked.png)
+
+![Feed screener quarantining rumours while trusted wire copy reaches the agents](assets/03-feed-quarantine.png)
+
+![Paper portfolio with hard risk caps and stress testing](assets/07-portfolio-risk.png)
+
+Live versions of all four views are playable on the deployed URL — including judge mode, where evaluators can paste their own manipulation attempts and watch them get blocked.
+
 ## My contribution
 
 Solo project, so I built everything: the FastAPI backend and judge-mode feed-injection endpoints; the multi-agent prompt design (fundamentals, news, bull, bear, judge) and the sealed forecast ledger; the guardrail layer — injection shield, source-trust scorer and the citation gate with verbatim/fuzzy/fabrication matching; the deterministic quant layer (returns, volatility, Brier scoring at 0.206 on the demo run) so no number is ever invented by a model; the risk-managed paper portfolio with hard caps and stress tests; the single-file responsive UI with full WCAG 2.1 AA accessibility (keyboard-operable cards and drawer, ARIA live regions); the 16-case test suite; and the Render deployment with a dual runtime so the live URL stays fully functional without the dev-host LLM.
